@@ -1,6 +1,6 @@
 # Understanding LLMs — The Trail of Questions
 
-> Everyone already knows what English, grammar, math, and seasons are. The point of these short Q&As isn't to give textbook definitions—it's to show **why each question leads to the next**, until Large Language Models stop feeling like rocket science and start feeling obvious.
+> Everyone already knows what English, grammar, math, and seasons are. The point of these short Q&As isn't to give textbook definitions—it's to show **why each question leads to the next**, until Large Language Models stop feeling like quantum physics (or a tangled 100-page LLM architecture blueprint!) and start feeling obvious.
 >
 > *(For the full story and visual diagrams, see [pattern-is-all-you-find.md](pattern-is-all-you-find.md).)*
 
@@ -52,7 +52,7 @@
 
 ---
 
-## Part 3: Not Rocket Science—How This Becomes an LLM
+## Part 3: Not Quantum Physics—How This Becomes an LLM
 
 ### Q13: Don't patterns change meaning based on the situation—like a saying or sarcasm?
 **A:** Yes! *"Great job!"* after a winning shot means praise; right after dropping a jug of milk, those exact same words flip into sarcasm (just like Telugu *"చాలా బాగుంది!"*). How a saying flips meaning is *itself* a bigger context pattern—and letting every word listen to its neighbors is the secret behind modern LLMs.
@@ -74,4 +74,4 @@
 **A:** No published piece has this exact title or plain-English flow, though thinkers like Stephen Wolfram, Ilya Sutskever, Jeff Hawkins, and Ludwig Wittgenstein explored individual pieces in much denser technical or academic works.
 
 ### Q18: What's the one-sentence point of this entire conversation?
-**A:** LLMs aren't rocket science or spooky magic—nature already runs on patterns, humans invented languages, numbers, and code to capture them, and an LLM simply maps all of those patterns into numbers at computer speed. **Pattern Is All You Find.**
+**A:** LLMs aren't quantum physics or spooky magic—nature already runs on patterns, humans invented languages, numbers, and code to capture them, and an LLM simply maps all of those patterns into numbers at computer speed. **Pattern Is All You Find.**
