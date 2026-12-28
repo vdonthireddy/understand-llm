@@ -143,7 +143,7 @@ Learn `-ing` once and you can handle thousands of words, including brand-new one
 
 Every language does this in its own style. **Telugu** stacks clean endings onto a root (*tinu*, "eat" → *tintunnānu*, "I am eating"). **Hindi** says *khā rahā hūn* ("I am eating") and *so rahā hūn* ("I am sleeping") with the same helper words. Turkish, Sanskrit, and Mandarin each have their own method. The sounds differ, but the trick is the same: **a few building blocks plus repeatable rules give you endless ideas.**
 
-**Math is the same trick with the details removed.** People noticed that `2 apples + 3 apples = 5 apples` works exactly like `2 days + 3 days = 5 days`. Math erases the apples and the days, and keeps the pattern so it can be used on anything.
+**Math is a tool humans invented to count cleanly.** You never trip over a number "3" lying on the forest floor—humans invented numbers to make counting harvests and tracking moons easy. People noticed that `2 apples + 3 apples = 5 apples` works exactly like `2 days + 3 days = 5 days`. Math erases the apples and the days, and keeps the pure pattern so it can be used on anything.
 
 **Code is everyday logic made strict.** "If it's raining, take an umbrella" becomes an `if`. "Do this ten times" becomes a `for` loop.
 
