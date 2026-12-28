@@ -24,7 +24,7 @@ In fact, the very word **cosmos** comes from an ancient Greek word meaning **"or
 
 **To live and survive is to recognize patterns:** *"Dark clouds + cold wind → storm coming → find shelter."*
 
-> **Wait—is there even a pattern inside *chaos*?** Surprisingly, yes! In nature and mathematics (*Chaos Theory*), **chaos is not pure randomness**. You cannot predict the exact path of a single gust of wind three weeks from now, *yet* chaotic weather still stays bounded inside reliable **seasonal patterns**; jagged lightning bolts, clouds, and tree branches repeat **fractal patterns** across scales; and plotting chaotic equations in 3D space traces structured geometric shapes (*strange attractors*). In the same way, messy, spontaneous human conversations across billions of people look noisy up close—yet zoom out in mathematical space, and deep, stable patterns of meaning emerge!
+> **Wait—is there even a pattern inside *chaos*?** Surprisingly, yes! In nature and mathematics (*Chaos Theory*), **chaos is not pure randomness**. You cannot predict the exact path of a single gust of wind three weeks from now, *yet* chaotic daily weather still averages out into reliable **climate patterns**; jagged lightning bolts, clouds, and tree branches repeat **fractal patterns** across scales; and plotting chaotic equations in 3D space traces structured geometric shapes (*strange attractors*). In the same way, messy, spontaneous human conversations across billions of people look noisy up close—yet zoom out in mathematical space, and deep, stable patterns of meaning emerge!
 
 ---
 
@@ -71,6 +71,7 @@ flowchart LR
 
 Even the clearest pattern in nature or language depends on **context—paying attention to what surrounds it**:
 
+- Hearing **`"Great job!"`** after winning a race is **sincere praise**; hearing those exact same words right after dropping a glass of milk on the floor flips the pattern into **sarcasm**!
 - Seeing **snow** in **January** is normal winter; seeing snow in **July** signals an extreme anomaly (or that you're in the Southern Hemisphere!).
 - Hearing **`"Fire!"`** inside a **crowded building** means *run for your life*; hearing **`"Light a fire"`** at a **freezing winter campsite** means *warmth and survival*.
 - Reading **`"bank"`** beside **`"muddy river"`** means *shoreline*; reading **`"bank"`** beside **`"deposited money"`** means *finance*.
@@ -87,13 +88,13 @@ Computers cannot feel winter cold or taste an apple—**computers only calculate
 Just as humans reuse roots and suffixes instead of memorizing whole sentences as one lump, text and code are first broken into reusable pieces (**tokens**):
 
 ```text
-  "Surviving winter requires storing food!"
+  "Unbelievably, doomscrolling drains winter food!"
          │
-         ▼  (Broken into reusable building blocks)
-  [ "Surviv" ] + [ "ing" ] + [ "winter" ] + [ "requir" ] + [ "es" ] + [ "stor" ] + [ "ing" ] + [ "food" ] + [ "!" ]
+         ▼  (Broken into reusable building blocks — simplified illustration)
+  [ "Un" ] + [ "believ" ] + [ "ably" ] + [ "," ] + [ "doom" ] + [ "scroll" ] + [ "ing" ] + [ "drains" ] + [ "winter" ] + [ "food" ] + [ "!" ]
 ```
 
-Notice `"ing"` shows up twice (`Surviving`, `storing`), carrying the exact same reusable pattern both times!
+*(Note: Real LLM word-splitters group pieces by **frequency** rather than strict textbook grammar—so very common words like `"eating"` often stay a single piece, while rarer or newer words like `"doomscrolling"` split into reusable chunks like `"doom" + "scroll" + "ing"`!)*
 
 ### Step B: Map Every Piece to "GPS Coordinates of Meaning" (**Vectors**)
 Next, imagine scoring every word or concept on numerical trait sliders from `0` to `10`. Let's try just **4 simple sliders**:
@@ -129,7 +130,7 @@ That list of numbers—like `[9, 0, 10, 1]`—is a **Vector**. Just as two GPS n
                 └────────────────────────────────────────────────────────────►
 ```
 
-*(Instead of 4 sliders, a real LLM uses **thousands of sliders/dimensions** per vector—discovering the richest trait sliders automatically from data! Fun parallel: your own body works this way too—your eyes use 3 color sliders `[R, G, B]`, your tongue uses taste sliders `[Sweet, Salty, Sour, Bitter, Umami]`, and your nose uses **~400 odor receptor sliders** to send a 400-dimensional "smell vector" to your brain!)*
+*(Instead of 4 sliders, a real LLM uses **thousands of sliders/dimensions** per vector—discovering the richest trait sliders automatically from data, where real geometry is richer and subtler than this neat 4-slider toy arithmetic! Fun parallel: your own body works similarly—your eyes use 3 color-cone ranges, your tongue uses taste sliders `[Sweet, Salty, Sour, Bitter, Umami]`, and your nose uses **~400 odor receptor sliders** to send a 400-dimensional "smell vector" to your brain!)*
 
 ---
 
@@ -140,14 +141,14 @@ A single fixed coordinate (`vector`) tells you what a piece means *by itself*. T
 In math, a **Matrix** is simply a grid of numbers that takes vectors in, weighs how neighboring pieces relate, and **steers/transforms the vector to a new position**:
 
 ```text
-   Starting Vector           Context & Rule Matrix           Steered Vector
-  (Generic "bank")       (Sees "river" + "water" nearby)   ("River shoreline bank")
+     Context & Rule Matrix            Starting Vector           Steered Vector
+  (Sees "river" + "water" nearby)    (Generic "bank")      ("River shoreline bank")
 
-      ┌     ┐                   ┌               ┐                ┌     ┐
-      │ 5.0 │                   │ 0.8  0.9  0.0 │                │ 8.5 │  ◄── Nature/Water up!
-      │ 5.0 │         ×         │ 0.1  0.1  0.8 │       =        │ 1.0 │  ◄── Finance/Money down!
-      │ 0.0 │                   │ 0.0  0.2  0.7 │                │ 1.0 │
-      └     ┘                   └               ┘                └     ┘
+        ┌               ┐                 ┌     ┐                 ┌     ┐
+        │ 0.8  0.9  0.0 │                 │ 5.0 │                 │ 8.5 │  ◄── Nature/Water up!
+        │ 0.1  0.1  0.8 │        ×        │ 5.0 │        =        │ 1.0 │  ◄── Finance/Money down!
+        │ 0.0  0.2  0.7 │                 │ 0.0 │                 │ 1.0 │
+        └               ┘                 └     ┘                 └     ┘
 ```
 
 ```mermaid
@@ -161,15 +162,15 @@ flowchart TD
 - **Context-weighing matrices** capture *which surrounding pieces matter most right now* (the mathematical version of human attention!).
 - **Pattern & knowledge matrices** apply the deep rules of language, math, logic, and the physical world step by step.
 
-> **Demystifying AI Buzzwords:** Whenever you hear engineers talk about complex-sounding "blocks" or new architectures in AI papers, don't let the jargon fool you. The fundamental goal—*mapping and navigating patterns with vectors and matrices*—stays the same. Almost **every architectural block inside a modern LLM exists simply to find and run those patterns faster, cheaper, and more reliably on computer chips** (for example: processing words in parallel instead of one-by-one, waking up only specialist pattern blocks needed for a given question instead of the whole model, or caching context so nothing gets recalculated twice!).
+> **Demystifying AI Buzzwords:** Whenever you hear engineers talk about complex-sounding "blocks" or new architectures in AI papers, don't let the jargon fool you. The fundamental goal—*mapping and navigating patterns with vectors and matrices*—stays the same. Most **architectural blocks inside a modern LLM exist to capture deeper patterns and run them faster, cheaper, and more reliably on computer chips** (for example: processing words in parallel instead of one-by-one, waking up only a few expert sub-networks for each word-piece instead of running the whole model, or caching context so nothing gets recalculated twice!).
 
 ---
 
 ## 6. How All These Patterns Are Learned & Stored (**Weights**)
 
-Just as a farmer doesn't memorize every single raindrop from the past 30 winters—instead internalizing the **pattern of the seasons**—an LLM does **not** store copies of all the books, websites, and code it read.
+Just as a farmer doesn't memorize every single raindrop from the past 30 winters—instead internalizing the **pattern of the seasons**—an LLM does **not** store a searchable copy of every book, website, and code file it read (though famous passages repeated thousands of times online can be memorized word-for-word).
 
-During **Training**, the model learns the exact way living creatures learn: **observe, predict, check mistakes, and adjust**:
+During **Training**, the model learns through a feedback loop **similar in spirit** to trial-and-error learning: **observe, predict, check mistakes, and adjust**:
 
 ```mermaid
 flowchart LR
@@ -201,7 +202,7 @@ Suppose you ask: **`"In Python, to repeat survival checks n times, use a"`**
                            and grammar directions
                            │
                            ▼
-  4. NEXT IN PATTERN     Find which piece sits closest to where the final vector points:
+  4. NEXT IN PATTERN     Find which piece sits closest to where the final vector points (illustrative scores):
                            "for"    ──► 95.1%  ✅ (Chosen!)
                            "while"  ──►  4.1%
                            "winter" ──►  0.0001%
@@ -219,7 +220,7 @@ Viewing an LLM through **patterns of nature and humanity** makes both its brilli
 | Where Pattern Math Thrives ✨ | Where Pattern Math Hits Limits ⚠️ |
 | :--- | :--- |
 | **Wherever nature or humans built consistent patterns:** Everyday and technical writing across 100+ languages, translating, coding (`for`/`if`), summarizing, math logic, and common-sense cause-and-effect. | **Compressed patterns, not a filing cabinet:** Because raw books aren't stored verbatim, asking for an obscure phone number or rare quote can cause the model to blend similar patterns into a plausible-sounding fabrication (**hallucination**). |
-| **Cross-pollination of patterns:** Learning strict step-by-step patterns in math and code sharpens how the model connects cause-and-effect in everyday questions! | **Beyond past patterns:** Pure randomness (a single coin flip), chaotic long-range weather, or totally unprecedented events that break historical patterns cannot be predicted from past geometry alone. |
+| **Cross-pollination of patterns:** Studies suggest learning strict step-by-step patterns in math and code also sharpens how a model connects cause-and-effect in everyday questions! | **Beyond past patterns:** Pure randomness (a single coin flip), chaotic long-range weather, or totally unprecedented events that break historical patterns cannot be predicted from past geometry alone. |
 
 ---
 
