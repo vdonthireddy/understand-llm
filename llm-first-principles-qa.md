@@ -6,8 +6,6 @@ A living document summarizing questions and answers from our session.
 
 ## Q1: What is a language, like English?
 
-*(Corrected: the original question asked what a **language** is, using English as an example. It did not ask which language family English belongs to.)*
-
 **A:** A **language** is a shared system that a group of people uses to pass meaning from one mind to another. It has three parts:
 
 1. **Symbols:** sounds (speech), written marks (letters or scripts), or hand signs (sign languages). On their own, these are just noises and shapes.
@@ -17,8 +15,6 @@ A living document summarizing questions and answers from our session.
 **English is one example:** about 26 letters and roughly 44 sounds, combined by rules into a practically endless number of sentences. Telugu, Hindi, Mandarin, and American Sign Language are other examples of the same idea.
 
 **Key point (and the seed of this whole repo):** every language is **a small set of building blocks plus repeatable rules for combining them, agreed on by a community**. In other words, a language is a **pattern system for carrying meaning**.
-
-*(Side fact, from the original answer: English belongs to the West Germanic branch of the Indo-European family, and borrowed heavily from Old Norse, Norman French, and Latin.)*
 
 ---
 
