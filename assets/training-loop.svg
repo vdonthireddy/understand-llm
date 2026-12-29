@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1326"/>
+      <stop offset="100%" stop-color="#141E3C"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="716" height="396" rx="20" fill="url(#bg)" stroke="#2A3966" stroke-width="2"/>
+
+  <ellipse cx="360.0" cy="200.0" rx="225.0" ry="118.0" fill="none" stroke="#24335C" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="360.0" y="196.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FBBF24">Repeat Trillions</text>
+  <text x="360.0" y="216.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FBBF24">of Times ↻</text>
+  <path d="M 484.0 88.0 Q 585.0 92.0 585.0 158.0" fill="none" stroke="#38BDF8" stroke-width="3.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 585.0 242.0 Q 585.0 308.0 486.0 314.0" fill="none" stroke="#FB7185" stroke-width="3.5" marker-end="url(#arr-coral)"/>
+  <path d="M 236.0 312.0 Q 135.0 308.0 135.0 242.0" fill="none" stroke="#34D399" stroke-width="3.5" marker-end="url(#arr-green)"/>
+  <path d="M 135.0 158.0 Q 135.0 92.0 234.0 86.0" fill="none" stroke="#FBBF24" stroke-width="3.5" marker-end="url(#arr-gold)"/>
+  <rect x="242.0" y="49.0" width="236" height="66" rx="14" fill="#172344" stroke="#38BDF8" stroke-width="2.5"/>
+  <text x="360.0" y="76.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#38BDF8">1. Read a real sentence</text>
+  <text x="360.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#E2E8F0">'After winter comes ___'</text>
+  <rect x="486.0" y="164.0" width="198" height="72" rx="14" fill="#172344" stroke="#FB7185" stroke-width="2.5"/>
+  <text x="585.0" y="194.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FB7185">2. Make a guess</text>
+  <text x="585.0" y="216.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#E2E8F0">early guess: 'toaster' ❌</text>
+  <rect x="242.0" y="285.0" width="236" height="66" rx="14" fill="#172344" stroke="#34D399" stroke-width="2.5"/>
+  <text x="360.0" y="312.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#34D399">3. Check the answer</text>
+  <text x="360.0" y="334.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#E2E8F0">real word was 'spring' ✅</text>
+  <rect x="36.0" y="164.0" width="198" height="72" rx="14" fill="#172344" stroke="#FBBF24" stroke-width="2.5"/>
+  <text x="135.0" y="194.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FBBF24">4. Nudge the knobs</text>
+  <text x="135.0" y="216.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#E2E8F0">boost 'spring' next time</text>
+</svg>

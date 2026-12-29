@@ -132,15 +132,7 @@ Nobody would make it past breakfast. So every culture built **reusable shortcuts
 
 **Language works like Lego bricks.** English reuses one tiny rule:
 
-```mermaid
-flowchart LR
-    E["eat"] --> ING["+ ing"]
-    B["buy"] --> ING
-    S["sleep"] --> ING
-    ING --> E2["eating"]
-    ING --> B2["buying"]
-    ING --> S2["sleeping"]
-```
+![Reusable Language Building Blocks: eat + ing](assets/eat-ing-blocks.svg)
 
 Learn `-ing` once and you can handle thousands of words, including brand-new ones. Nobody had to teach you *doomscrolling*. Parts of speech are labeled bricks too: **nouns** say *who or what* (berry, tiger), **verbs** say *what happens* (run, hide), and **adjectives** say *which kind* (a ripe berry vs. a poisonous berry).
 
@@ -238,10 +230,7 @@ You've seen *why* it works. Here's *how*, with nothing harder than school arithm
 
 First, text gets chopped into common, reusable pieces called **tokens**:
 
-```mermaid
-flowchart TD
-    S["'My cat was doomscrolling again.'"] --> T1["My"] & T2["cat"] & T3["was"] & T4["doom"] & T5["scroll"] & T6["ing"] & T7["again"] & T8["."]
-```
+![Chopping a Sentence Into Reusable Tokens](assets/token-chop.svg)
 
 Real models choose pieces by **how often they appear**, not by grammar rules. An everyday word like *"eating"* usually stays in one piece, while a newer word like *"doomscrolling"* gets split into familiar chunks.
 
@@ -266,23 +255,11 @@ A GPS location is just two numbers, latitude and longitude. Let's give words "me
 
 Now we can draw a real map:
 
-```mermaid
-flowchart LR
-    M["Man [0, 1]"] -->|"+female"| W["Woman [0, 9]"]
-    M -->|"+royal"| K["King [10, 1]"]
-    W -->|"+royal"| Q["Queen [10, 9] 👑"]
-    K -->|"+female"| Q
-```
+![2D Vector Map of Meaning and King - Man + Woman = Queen](assets/vector-map.svg)
 
 A list of coordinates like `[10, 1]` is called a **vector**. Two cool things happen on this map:
 
-**1. Patterns become arrows you can do math with.**
-
-```mermaid
-flowchart LR
-    K["King [10, 1]"] -->|"− Man [0, 1]"| D["[10, 0] — pure royalty"]
-    D -->|"+ Woman [0, 9]"| Q["Queen [10, 9] 👑"]
-```
+**1. Patterns become arrows you can do math with.** Look at the equation on the right: `King [10, 1] − Man [0, 1] + Woman [0, 9] = Queen [10, 9]`.
 
 The same trick works for grammar: the step from *eat* to *eating* points the same way as the step from *sleep* to *sleeping*.
 
@@ -298,21 +275,7 @@ Back to our two-faced word, *"bank"*. Give it two sliders, **Nature** and **Mone
 
 Now let *"bank"* **listen to its neighbors** by averaging itself with the words around it:
 
-```mermaid
-flowchart LR
-    subgraph R["'...the muddy river bank...'"]
-        B1["bank [5, 5]"] --> A1["Average — Nature: 8, Money: 2"]
-        M1["muddy [9, 1]"] --> A1
-        R1["river [10, 0]"] --> A1
-        A1 --> O1["[8, 2] 🐸 riverbank!"]
-    end
-    subgraph F["'...deposit my paycheck at the bank...'"]
-        B2["bank [5, 5]"] --> A2["Average — Nature: 2, Money: 8"]
-        D2["deposit [1, 9]"] --> A2
-        P2["paycheck [0, 10]"] --> A2
-        A2 --> O2["[2, 8] 💰 money bank!"]
-    end
-```
+![How Neighbors Pull the Meaning of 'bank'](assets/bank-context.svg)
 
 Same word, different neighbors, different meaning. That's the "Great job!" trick, done with grade-school averages.
 
@@ -328,13 +291,7 @@ This "listen to your neighbors" step is exactly what the 2017 paper called **att
 
 Nobody types grammar rules or encyclopedias into an LLM. It starts out with **random knob settings** and learns by playing the fill-in-the-blank game from the start of this document, over and over:
 
-```mermaid
-flowchart LR
-    A["1. Read a real sentence<br/>'After winter comes ___'"] --> B["2. Guess<br/>(early guess: 'toaster' ❌)"]
-    B --> C["3. Check the answer<br/>(it was 'spring')"]
-    C --> D["4. Nudge the knobs a tiny bit<br/>so 'spring' scores higher next time"]
-    D -. "repeat trillions of times" .-> A
-```
+![The Training Feedback Loop](assets/training-loop.svg)
 
 When training ends, the books are put away. What's saved is **one big file of tuned numbers**, called the **weights**. These are the final settings of every coordinate and every knob.
 
@@ -376,30 +333,15 @@ No new tubes are built. You simply zip through **`Twinkle → twinkle → little
 
 You don't sit waiting at a red light. The hub has **context-aware signals**—visible only to travelers arriving with the matching route—that instantly turn the right tube green so you glide straight through:
 
-```mermaid
-flowchart LR
-    R1["Twinkle → twinkle"] --> H(("'little' hub"))
-    R2["Mary → had → a"] --> H
-    R3["Give → me → a"] --> H
-    H -->|"🟢 glows green for Twinkle route"| D1["star ⭐"]
-    H -->|"🟢 glows green for Mary route"| D2["lamb 🐑"]
-    H -->|"🟢 glows green for Give route"| D3["bit 🤏"]
-```
+![Growing City in Space: Context-Aware Signals and KV Caching](assets/growing-city-signals.svg)
 
 Three travelers can hit the exact same **`"little"`** hub at the exact same moment—and each sees *only* the green tube matching where they just came from. Zero collisions, zero stopping.
 
 ### Not Going Back Home = KV Caching
 Once that green signal zips you into **`"star"`**, suppose you want the next word (`"how"`).
 
-```mermaid
-flowchart LR
-    T1["Twinkle"] --> T2["twinkle"] --> L["little"] -->|"🟢 green tube"| ST["star ⭐"]
-    ST -->|"✅ KV Caching — zip straight ahead"| H["how"] --> I["I"] --> W["wonder"]
-    ST -. "❌ Without cache — fly all the way back home" .-> T1
-```
-
 - **Without KV Caching:** You would fly *all the way back home* to **`"Twinkle"`** and re-travel `Twinkle → twinkle → little → star` from scratch just to find `"how"`, and fly back home *again* for `"I"`!
-- **With KV Caching:** You already remember the tubes and signals you just passed—**why go back home?** You're already standing right at `"star"`, so you simply zip straight into the next tube (`"how"` → `"I"` → `"wonder"`). Exact same journey, dramatically faster!
+- **With KV Caching:** You already remember the tubes and signals you just passed—**why go back home?** As shown in the blue tubes above, you're already standing right at `"star"`, so you simply zip straight into the next tube (`"how"` → `"I"` → `"wonder"`). Exact same journey, dramatically faster!
 
 ---
 

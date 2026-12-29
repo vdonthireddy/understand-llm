@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1326"/>
+      <stop offset="100%" stop-color="#141E3C"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="776" height="386" rx="20" fill="url(#bg)" stroke="#2A3966" stroke-width="2"/>
+
+  <line x1="92.0" y1="315" x2="92.0" y2="65" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="92" y1="315.0" x2="420" y2="315.0" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="157.6" y1="315" x2="157.6" y2="65" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="92" y1="265.0" x2="420" y2="265.0" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="223.2" y1="315" x2="223.2" y2="65" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="92" y1="215.0" x2="420" y2="215.0" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="288.8" y1="315" x2="288.8" y2="65" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="92" y1="165.0" x2="420" y2="165.0" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="354.4" y1="315" x2="354.4" y2="65" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="92" y1="115.0" x2="420" y2="115.0" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="420.0" y1="315" x2="420.0" y2="65" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="92" y1="65.0" x2="420" y2="65.0" stroke="#1E2B52" stroke-width="1"/>
+  <line x1="92" y1="315" x2="436" y2="315" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+  <line x1="92" y1="315" x2="92" y2="47" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+  <text x="256.0" y="357" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#CBD5E1">Female  (0 → 10)</text>
+  <text x="36" y="190.0" text-anchor="middle" transform="rotate(-90 36 190.0)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#CBD5E1">Royal  (0 → 10)</text>
+  <text x="92.0" y="335" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">0</text>
+  <text x="78" y="319.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">0</text>
+  <text x="256.0" y="335" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">5</text>
+  <text x="78" y="194.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">5</text>
+  <text x="420.0" y="335" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">10</text>
+  <text x="78" y="69.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">10</text>
+  <line x1="138.8" y1="315.0" x2="371.2" y2="315.0" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr-violet)"/>
+  <line x1="138.8" y1="65.0" x2="371.2" y2="65.0" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr-violet)"/>
+  <text x="256.0" y="55.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#C4B5FD">+ female</text>
+  <line x1="124.8" y1="301.0" x2="124.8" y2="81.0" stroke="#FBBF24" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+  <line x1="387.2" y1="301.0" x2="387.2" y2="81.0" stroke="#FBBF24" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+  <text x="158.8" y="194.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FBBF24">+ royal</text>
+  <text x="353.2" y="194.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FBBF24">+ royal</text>
+  <circle cx="124.8" cy="315.0" r="9" fill="#141E3C" stroke="#38BDF8" stroke-width="3.5"/>
+  <text x="172.8" y="303.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#38BDF8">Man [0, 1]</text>
+  <circle cx="387.2" cy="315.0" r="9" fill="#141E3C" stroke="#38BDF8" stroke-width="3.5"/>
+  <text x="329.2" y="303.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#38BDF8">Woman [0, 9]</text>
+  <circle cx="124.8" cy="65.0" r="9" fill="#141E3C" stroke="#FBBF24" stroke-width="3.5"/>
+  <text x="136.8" y="49.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FBBF24">King [10, 1]</text>
+  <circle cx="387.2" cy="65.0" r="9" fill="#141E3C" stroke="#34D399" stroke-width="3.5"/>
+  <text x="375.2" y="49.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#34D399">Queen [10, 9]</text>
+  <rect x="478" y="68" width="268" height="248" rx="18" fill="#172344" stroke="#334678" stroke-width="2"/>
+  <text x="612" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#FBBF24">Math With Meaning</text>
+  <text x="510" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#FBBF24">King</text>
+  <text x="716" y="150" text-anchor="end" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#F8FAFC">[10, 1]</text>
+  <text x="510" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#38BDF8">− Man</text>
+  <text x="716" y="188" text-anchor="end" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#F8FAFC">[ 0, 1]</text>
+  <text x="510" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#A78BFA">+ Woman</text>
+  <text x="716" y="226" text-anchor="end" font-family="Menlo, monospace" font-size="16" font-weight="700" fill="#F8FAFC">[ 0, 9]</text>
+  <line x1="506" y1="244" x2="718" y2="244" stroke="#475569" stroke-width="2"/>
+  <text x="510" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#34D399">= Queen 👑</text>
+  <text x="716" y="280" text-anchor="end" font-family="Menlo, monospace" font-size="17" font-weight="700" fill="#34D399">[10, 9]</text>
+</svg>
