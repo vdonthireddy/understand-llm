@@ -80,24 +80,7 @@ The ancient Greeks had two words for this contrast:
 
 And our universe is a kosmos. It keeps steady rhythms:
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis'}}}%%
-flowchart TD
-    W(("❄️ WINTER<br/>store food"))
-    F(("🍂 FALL<br/>harvest"))
-    C(("☀️<br/>Earth's<br/>Orbit"))
-    SP(("🌱 SPRING<br/>plant seeds"))
-    SU(("🌻 SUMMER<br/>crops grow"))
-
-    W ~~~ F
-    W ~~~ C
-    W --> SP
-    F ~~~ SU
-    C ~~~ SU
-    SP --> SU
-    SU --> F
-    F --> W
-```
+![The Four Seasons Cycle](assets/seasons-cycle.svg)
 
 Because this cycle repeats, squirrels know when to hide nuts, birds know when to fly south, and early farmers learned when to plant. Even life itself is written in a pattern language: four DNA letters (`A, T, C, G`) spell out everything from a blade of grass to a blue whale.
 
