@@ -244,22 +244,22 @@ First, feel a "vector map" inside your own head. Don't overthink it—just pictu
 
 Did your brain need a dictionary to know **mango** and **lemon** belong right next to each other, while **brick** sits miles away across town? Of course not! Your mind already keeps every idea on an invisible map of neighborhoods. Engineers simply put numbers on that map and called them **vectors**.
 
-A GPS location is just two numbers, latitude and longitude. Let's give words "meaning coordinates" the same way, using two sliders from 0 to 10: **How royal?** and **How female?**
+A GPS location is just two numbers, `(x, y)`. Let's give words "meaning coordinates" the same way, using two sliders from 0 to 10: **How female?** (across, `x`) and **How royal?** (up, `y`).
 
-| Word | Royal | Female | Coordinates |
+| Word | Female (`x`) | Royal (`y`) | Coordinates `[x, y]` |
 | :--- | :---: | :---: | :--- |
-| Man | 0 | 1 | `[0, 1]` |
-| Woman | 0 | 9 | `[0, 9]` |
-| King | 10 | 1 | `[10, 1]` |
-| Queen | 10 | 9 | `[10, 9]` |
+| Man | 1 | 0 | `[1, 0]` |
+| Woman | 9 | 0 | `[9, 0]` |
+| King | 1 | 10 | `[1, 10]` |
+| Queen | 9 | 10 | `[9, 10]` |
 
 Now we can draw a real map:
 
 ![2D Vector Map of Meaning and King - Man + Woman = Queen](assets/vector-map.svg)
 
-A list of coordinates like `[10, 1]` is called a **vector**. Two cool things happen on this map:
+A list of coordinates like `[1, 10]` is called a **vector**. Two cool things happen on this map:
 
-**1. Patterns become arrows you can do math with.** Look at the equation on the right: `King [10, 1] − Man [0, 1] + Woman [0, 9] = Queen [10, 9]`.
+**1. Patterns become arrows you can do math with.** Look at the equation on the right: `King [1, 10] − Man [1, 0] + Woman [9, 0] = Queen [9, 10]`.
 
 The same trick works for grammar: the step from *eat* to *eating* points the same way as the step from *sleep* to *sleeping*.
 
