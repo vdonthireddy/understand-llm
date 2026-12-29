@@ -2,9 +2,14 @@
 
 *Why AI Chatbots Actually Work, Explained in Plain English*
 
-> 🎬 **Prefer to watch first?** [Watch the 2-Minute Animated Explainer Video (`assets/pattern-is-all-you-find.mp4`)](assets/pattern-is-all-you-find.mp4) — covers the high-level story from *Twinkle, twinkle* and the cosmos to **Attention**, **The Growing City in Space**, **Context-Aware Signals**, and **KV Caching**.
->
-> [![Watch the 2-Minute Animated Video: Pattern Is All You Find](assets/video-preview.png)](assets/pattern-is-all-you-find.mp4)
+<details>
+<summary>🎬 <strong>Prefer to watch first? Click to expand the 2-Minute Animated Explainer Video</strong></summary>
+
+[Watch `assets/pattern-is-all-you-find.mp4`](assets/pattern-is-all-you-find.mp4) — covers the high-level story from *Twinkle, twinkle* and the cosmos to **Attention**, **The Growing City in Space**, **Context-Aware Signals**, and **KV Caching**.
+
+[![Watch the 2-Minute Animated Video: Pattern Is All You Find](assets/video-preview.png)](assets/pattern-is-all-you-find.mp4)
+
+</details>
 
 ---
 
@@ -76,10 +81,17 @@ The ancient Greeks had two words for this contrast:
 And our universe is a kosmos. It keeps steady rhythms:
 
 ```mermaid
-flowchart LR
-    W["❄️ WINTER — store food, stay near the fire"] --> SP["🌱 SPRING — snow melts, plant seeds"]
-    SP --> SU["☀️ SUMMER — crops grow, long warm days"]
-    SU --> F["🍂 FALL — harvest, birds fly south"]
+flowchart TD
+    W(("❄️ WINTER<br/>store food"))
+    F(("🍂 FALL<br/>harvest"))
+    SP(("🌱 SPRING<br/>plant seeds"))
+    SU(("☀️ SUMMER<br/>crops grow"))
+
+    W ~~~ F
+    W --> SP
+    F ~~~ SU
+    SP --> SU
+    SU --> F
     F --> W
 ```
 
