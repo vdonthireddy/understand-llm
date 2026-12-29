@@ -2,6 +2,10 @@
 
 *Why AI Chatbots Actually Work, Explained in Plain English*
 
+> 🎬 **Prefer to watch first?** [Watch the 2-Minute Animated Explainer Video (`assets/pattern-is-all-you-find.mp4`)](assets/pattern-is-all-you-find.mp4) — covers the high-level story from *Twinkle, twinkle* and the cosmos to **Attention**, **The Growing City in Space**, **Context-Aware Signals**, and **KV Caching**.
+>
+> [![Watch the 2-Minute Animated Video: Pattern Is All You Find](assets/video-preview.png)](assets/pattern-is-all-you-find.mp4)
+
 ---
 
 ## A Quick Game Before We Start
@@ -59,7 +63,7 @@ Clever engineering made LLMs fast and practical. But something much older made t
   💬  So it can talk about the world, without ever living in it
 ```
 
-**Part I** walks down this chain one step at a time. **Part II** shows, in four easy pictures, how words become numbers. **Part III** covers the honest limits and what stays human.
+**Part I** walks down this chain one step at a time. **Part II** shows how words become numbers—and ties training, stored parameters, inference, and KV caching together with **a Growing City in Space**. **Part III** covers the honest limits, strips off the scary jargon, and looks at what stays human.
 
 ---
 
@@ -380,9 +384,47 @@ That's the whole machine: **chop, place, listen, guess, repeat.**
 
 ---
 
+## 11. Seeing It All Together: The Growing City in Space
+
+Want one single everyday picture that ties **Training**, **Stored Parameters**, **Inference**, and even **KV Caching** together?
+
+Imagine a brand-new city **floating in open space**, with homes and stores above, below, and all around each other—connected by **straight tubes** instead of flat roads that crash into one another.
+
+### Building the City = Training & Storing Parameters
+1. **Empty space:** Before training, the city is blank.
+2. **Homes and stores at coordinates (Vectors):** Build the very first home, mark its coordinates, then build a store and mark its coordinates.
+3. **Straight tubes—reshaped as the city grows (Weights):** Connect the home and store with a straight tube to keep travel short. When a second home arrives, you don't just tack on a messy side path—you **modify existing tubes** so *every* home can reach *every* store quickly. Over millions of new homes and stores, popular routes widen into smooth, fast tubes.
+4. **Street names and context-aware signals (Biases & Context):** At busy hubs where dozens of tubes meet, you add smart signals that light up the right exit automatically so travelers never collide.
+5. **The finished city map (Stored Parameters):** When construction finishes, you don't save a video of every past shopper who visited. You save **the finished city map**—all the coordinates, tube connections, and signal settings. That map *is* the model's parameter file on disk. *(And later **fine-tuning** is simply upgrading one neighborhood without rebuilding the whole city.)*
+
+### Driving Through the Built City = Inference
+Now you enter the built city looking to buy something—your prompt: **`"Twinkle, twinkle, little ___"`**.
+
+No new tubes are built. You simply zip through **`Twinkle → twinkle → little`** into the busy **`"little"`** hub, where dozens of tubes branch out (`"bit"`, `"girl"`, `"lamb"`, `"star"`).
+
+You don't sit waiting at a red light. The hub has **context-aware signals**—visible only to travelers arriving with the matching route—that instantly turn the right tube green so you glide straight through:
+
+```text
+  Arriving via "Twinkle → twinkle → little" ──► 🟢 star tube glows green ──►  star ⭐
+                                              ↗
+                               [ "little" ]  ───► 🟢 lamb tube glows green ──►  lamb 🐑  (if via "Mary → had → a → little")
+                                              ↘
+  Arriving via "Give → me → a → little"     ──► 🟢 bit tube glows green  ──►  bit  🤏
+```
+
+Three travelers can hit the exact same **`"little"`** hub at the exact same moment—and each sees *only* the green tube matching where they just came from. Zero collisions, zero stopping.
+
+### Not Going Back Home = KV Caching
+Once that green signal zips you into **`"star"`**, suppose you want the next word (`"how"`).
+
+- **Without KV Caching:** You would fly *all the way back home* to **`"Twinkle"`** and re-travel `Twinkle → twinkle → little → star` from scratch just to find `"how"`, and fly back home *again* for `"I"`!
+- **With KV Caching:** You already remember the tubes and signals you just passed—**why go back home?** You're already standing right at `"star"`, so you simply zip straight into the next tube (`"how"` → `"I"` → `"wonder"`). Exact same journey, dramatically faster!
+
+---
+
 # Part III: Honest Limits and What Stays Human
 
-## 11. Where Patterns Run Out
+## 12. Where Patterns Run Out
 
 Once you know *why* LLMs work, their mistakes stop being mysterious:
 
@@ -393,7 +435,7 @@ Once you know *why* LLMs work, their mistakes stop being mysterious:
 
 ---
 
-## 12. What Stays Human
+## 13. What Stays Human
 
 If computers can remix **already-written** patterns faster than any of us, what's left for people?
 
@@ -404,7 +446,7 @@ If computers can remix **already-written** patterns faster than any of us, what'
 
 ---
 
-## 13. Peeling Off the Scary Costumes (You Already Knew Every One of These!)
+## 14. Peeling Off the Scary Costumes (You Already Knew Every One of These!)
 
 Once you strip away the hype and intimidating names from research papers, look how familiar every "complex" LLM concept really is:
 
@@ -413,7 +455,8 @@ Once you strip away the hype and intimidating names from research papers, look h
 | **Tokenization** | Breaking an unfamiliar word like `un-believe-able` into pieces you already know. |
 | **Vector Embeddings** | Instantly knowing *mango* sits next to *lemon*, nowhere near *brick*—and telling *rain* from *coffee* via ~400 nose sensors. |
 | **Self-Attention** *(the 2017 paper!)* | Snapping **"it"** to *trophy* vs. *suitcase*, or flipping *"Great job!"* into sarcasm the second the milk hits the floor. |
-| **Pre-training & Weights** | Hearing thousands of sentences as a kid until *"After winter comes spring"* just feels right—without memorizing a grammar textbook. |
+| **Pre-training & Weights** | Hearing thousands of sentences as a kid until *"After winter comes spring"* just feels right—like building and widening roads in a growing city. |
+| **KV Caching** | Once a green signal guides you to one store, walking straight to the next shop instead of driving all the way back home first! |
 | **Context Window** | How much of a conversation you can keep on your mental notepad before asking, *"Wait, how did we get onto this topic?"* |
 | **Temperature (Creativity Dial)** | Not retelling the story of your weekend with the exact same robot words twice in a row. |
 | **Chain-of-Thought Reasoning** | Working out a tricky math or life problem step by step on scratch paper instead of guessing the final answer in one jump. |
@@ -421,7 +464,7 @@ Once you strip away the hype and intimidating names from research papers, look h
 
 ---
 
-## 14. Explain It to a Friend in 5 Minutes
+## 15. Explain It to a Friend in 5 Minutes
 
 Next time someone asks *"How does AI actually work?"*:
 
