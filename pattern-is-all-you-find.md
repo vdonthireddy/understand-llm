@@ -46,21 +46,12 @@ Clever engineering made LLMs fast and practical. But something much older made t
 
 ### The Whole Idea in One Picture
 
-```text
-  🌍  The world runs on patterns              (day and night, seasons, gravity)
-           │
-           ▼
-  👃  Our senses turn the world into signals   (eyes, ears, nose → electrical signals)
-           │
-           ▼
-  📚  Humans pack those patterns into words    (language, math, code)
-           │
-           ▼
-  💻  An LLM reads those words and stores      (patterns kept as numbers)
-      the patterns as numbers
-           │
-           ▼
-  💬  So it can talk about the world, without ever living in it
+```mermaid
+flowchart TD
+    W["🌍 The world runs on patterns — day and night, seasons, gravity"] --> S["👃 Our senses turn the world into signals — eyes, ears, nose"]
+    S --> L["📚 Humans pack those patterns into words — language, math, code"]
+    L --> M["💻 An LLM reads those words and stores the patterns as numbers"]
+    M --> C["💬 So it can talk about the world, without ever living in it"]
 ```
 
 **Part I** walks down this chain one step at a time. **Part II** shows how words become numbers—and ties training, stored parameters, inference, and KV caching together with **a Growing City in Space**. **Part III** covers the honest limits, strips off the scary jargon, and looks at what stays human.
@@ -84,13 +75,12 @@ The ancient Greeks had two words for this contrast:
 
 And our universe is a kosmos. It keeps steady rhythms:
 
-```text
-           ┌──────────►  SPRING (snow melts, plant seeds)  ──────────┐
-           │                                                         ▼
-    WINTER (store food,                                       SUMMER (crops grow,
-     stay near the fire)                                       long warm days)
-           ▲                                                         │
-           └──────────   FALL (harvest, birds fly south)   ◄─────────┘
+```mermaid
+flowchart LR
+    W["❄️ WINTER — store food, stay near the fire"] --> SP["🌱 SPRING — snow melts, plant seeds"]
+    SP --> SU["☀️ SUMMER — crops grow, long warm days"]
+    SU --> F["🍂 FALL — harvest, birds fly south"]
+    F --> W
 ```
 
 Because this cycle repeats, squirrels know when to hide nuts, birds know when to fly south, and early farmers learned when to plant. Even life itself is written in a pattern language: four DNA letters (`A, T, C, G`) spell out everything from a blade of grass to a blue whale.
@@ -143,10 +133,14 @@ Nobody would make it past breakfast. So every culture built **reusable shortcuts
 
 **Language works like Lego bricks.** English reuses one tiny rule:
 
-```text
-  eat   + ing  ──►  eating
-  buy   + ing  ──►  buying
-  sleep + ing  ──►  sleeping
+```mermaid
+flowchart LR
+    E["eat"] --> ING["+ ing"]
+    B["buy"] --> ING
+    S["sleep"] --> ING
+    ING --> E2["eating"]
+    ING --> B2["buying"]
+    ING --> S2["sleeping"]
 ```
 
 Learn `-ing` once and you can handle thousands of words, including brand-new ones. Nobody had to teach you *doomscrolling*. Parts of speech are labeled bricks too: **nouns** say *who or what* (berry, tiger), **verbs** say *what happens* (run, hide), and **adjectives** say *which kind* (a ripe berry vs. a poisonous berry).
@@ -189,8 +183,11 @@ More examples:
 
 Now notice what your brain just did. The way the meaning flips **is itself a pattern**:
 
-```text
-  [ something just went wrong ]  +  [ words of praise ]   =   sarcasm
+```mermaid
+flowchart LR
+    A["Something just went wrong"] --> P["+"]
+    B["Words of praise ('Great job!')"] --> P
+    P --> R["Sarcasm!"]
 ```
 
 Small word patterns sit inside **bigger situation patterns**. Old computer programs used fixed dictionary meanings, so sarcasm, jokes, and sayings defeated them. LLMs do much better because every word is allowed to **listen to its neighbors** before deciding what it means. (Part II shows how that works with simple arithmetic.)
@@ -242,11 +239,9 @@ You've seen *why* it works. Here's *how*, with nothing harder than school arithm
 
 First, text gets chopped into common, reusable pieces called **tokens**:
 
-```text
-  "My cat was doomscrolling again."
-            │
-            ▼   (simplified view)
-  [ My ] [ cat ] [ was ] [ doom ] [ scroll ] [ ing ] [ again ] [ . ]
+```mermaid
+flowchart TD
+    S["'My cat was doomscrolling again.'"] --> T1["My"] & T2["cat"] & T3["was"] & T4["doom"] & T5["scroll"] & T6["ing"] & T7["again"] & T8["."]
 ```
 
 Real models choose pieces by **how often they appear**, not by grammar rules. An everyday word like *"eating"* usually stays in one piece, while a newer word like *"doomscrolling"* gets split into familiar chunks.
@@ -272,28 +267,22 @@ A GPS location is just two numbers, latitude and longitude. Let's give words "me
 
 Now we can draw a real map:
 
-```text
-   Royal
-     ▲
-  10 │   King ●───────────────► ● Queen
-     │        ▲                  ▲
-     │        │ +royal           │ +royal
-     │        │                  │
-   0 │    Man ●───────────────► ● Woman
-     └──────────────────────────────────►  Female
-          0                     10
+```mermaid
+flowchart LR
+    M["Man [0, 1]"] -->|"+female"| W["Woman [0, 9]"]
+    M -->|"+royal"| K["King [10, 1]"]
+    W -->|"+royal"| Q["Queen [10, 9] 👑"]
+    K -->|"+female"| Q
 ```
 
 A list of coordinates like `[10, 1]` is called a **vector**. Two cool things happen on this map:
 
 **1. Patterns become arrows you can do math with.**
 
-```text
-     King   [ 10, 1 ]
-   − Man    [  0, 1 ]
-   + Woman  [  0, 9 ]
-   ─────────────────
-   = Queen  [ 10, 9 ]   👑
+```mermaid
+flowchart LR
+    K["King [10, 1]"] -->|"− Man [0, 1]"| D["[10, 0] — pure royalty"]
+    D -->|"+ Woman [0, 9]"| Q["Queen [10, 9] 👑"]
 ```
 
 The same trick works for grammar: the step from *eat* to *eating* points the same way as the step from *sleep* to *sleeping*.
@@ -310,27 +299,20 @@ Back to our two-faced word, *"bank"*. Give it two sliders, **Nature** and **Mone
 
 Now let *"bank"* **listen to its neighbors** by averaging itself with the words around it:
 
-```text
-  "...the muddy river bank..."
-
-     bank   [  5,  5 ]
-     muddy  [  9,  1 ]
-     river  [ 10,  0 ]
-     ────────────────
-     Nature: (5 + 9 + 10) ÷ 3 = 8
-     Money:  (5 + 1 +  0) ÷ 3 = 2
-     → bank becomes [ 8, 2 ]   🐸  riverbank!
-
-
-  "...deposit my paycheck at the bank..."
-
-     bank      [  5,  5 ]
-     deposit   [  1,  9 ]
-     paycheck  [  0, 10 ]
-     ───────────────────
-     Nature: (5 + 1 +  0) ÷ 3 = 2
-     Money:  (5 + 9 + 10) ÷ 3 = 8
-     → bank becomes [ 2, 8 ]   💰  money bank!
+```mermaid
+flowchart LR
+    subgraph R["'...the muddy river bank...'"]
+        B1["bank [5, 5]"] --> A1["Average — Nature: 8, Money: 2"]
+        M1["muddy [9, 1]"] --> A1
+        R1["river [10, 0]"] --> A1
+        A1 --> O1["[8, 2] 🐸 riverbank!"]
+    end
+    subgraph F["'...deposit my paycheck at the bank...'"]
+        B2["bank [5, 5]"] --> A2["Average — Nature: 2, Money: 8"]
+        D2["deposit [1, 9]"] --> A2
+        P2["paycheck [0, 10]"] --> A2
+        A2 --> O2["[2, 8] 💰 money bank!"]
+    end
 ```
 
 Same word, different neighbors, different meaning. That's the "Great job!" trick, done with grade-school averages.
@@ -363,21 +345,12 @@ When training ends, the books are put away. What's saved is **one big file of tu
 
 You type: *"After dropping the milk jug, he sighed 'Great job.' His tone was ___"*
 
-```text
-  1. CHOP      [After] [dropping] [the] [milk] [jug] ... [Great] [job] ... [was]
-
-  2. PLACE     Each piece gets its coordinates.
-               "Great job" starts out in the praise neighborhood.
-
-  3. LISTEN    "Great job" listens to its neighbors: "dropping", "milk jug", "sighed".
-               The knobs pull it out of praise and into sarcasm.
-
-  4. GUESS     Which word fits where the arrow points?  (example scores)
-                   sarcastic  ██████████████████  92%   ✅
-                   playful    █                    5%
-                   proud                         0.1%
-
-  5. REPEAT    Write "sarcastic", add it to the sentence, and guess the next piece.
+```mermaid
+flowchart TD
+    S1["1. CHOP — [After] [dropping] [the] [milk] [jug] ... [Great] [job] ... [was]"] --> S2["2. PLACE — 'Great job' starts in the praise neighborhood"]
+    S2 --> S3["3. LISTEN — Neighbors ('dropping', 'milk jug', 'sighed') pull it into sarcasm"]
+    S3 --> S4["4. GUESS — sarcastic 92% ✅ | playful 5% | proud 0.1%"]
+    S4 --> S5["5. REPEAT — Write 'sarcastic', add it to the sentence, and guess the next piece"]
 ```
 
 That's the whole machine: **chop, place, listen, guess, repeat.**
@@ -404,18 +377,27 @@ No new tubes are built. You simply zip through **`Twinkle → twinkle → little
 
 You don't sit waiting at a red light. The hub has **context-aware signals**—visible only to travelers arriving with the matching route—that instantly turn the right tube green so you glide straight through:
 
-```text
-  Arriving via "Twinkle → twinkle → little" ──► 🟢 star tube glows green ──►  star ⭐
-                                              ↗
-                               [ "little" ]  ───► 🟢 lamb tube glows green ──►  lamb 🐑  (if via "Mary → had → a → little")
-                                              ↘
-  Arriving via "Give → me → a → little"     ──► 🟢 bit tube glows green  ──►  bit  🤏
+```mermaid
+flowchart LR
+    R1["Twinkle → twinkle"] --> H(("'little' hub"))
+    R2["Mary → had → a"] --> H
+    R3["Give → me → a"] --> H
+    H -->|"🟢 glows green for Twinkle route"| D1["star ⭐"]
+    H -->|"🟢 glows green for Mary route"| D2["lamb 🐑"]
+    H -->|"🟢 glows green for Give route"| D3["bit 🤏"]
 ```
 
 Three travelers can hit the exact same **`"little"`** hub at the exact same moment—and each sees *only* the green tube matching where they just came from. Zero collisions, zero stopping.
 
 ### Not Going Back Home = KV Caching
 Once that green signal zips you into **`"star"`**, suppose you want the next word (`"how"`).
+
+```mermaid
+flowchart LR
+    T1["Twinkle"] --> T2["twinkle"] --> L["little"] -->|"🟢 green tube"| ST["star ⭐"]
+    ST -->|"✅ KV Caching — zip straight ahead"| H["how"] --> I["I"] --> W["wonder"]
+    ST -. "❌ Without cache — fly all the way back home" .-> T1
+```
 
 - **Without KV Caching:** You would fly *all the way back home* to **`"Twinkle"`** and re-travel `Twinkle → twinkle → little → star` from scratch just to find `"how"`, and fly back home *again* for `"I"`!
 - **With KV Caching:** You already remember the tubes and signals you just passed—**why go back home?** You're already standing right at `"star"`, so you simply zip straight into the next tube (`"how"` → `"I"` → `"wonder"`). Exact same journey, dramatically faster!
