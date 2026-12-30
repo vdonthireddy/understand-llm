@@ -2,7 +2,7 @@
 
 > Everyone already knows what English, grammar, math, and seasons are. The point of these short Q&As isn't to recite textbook definitions—it's to follow a trail of simple questions until Large Language Models stop feeling like quantum physics (or a tangled 100-page AI blueprint!) and start feeling like common sense.
 >
-> *(For the full illustrated story and 2-minute video, open [pattern-is-all-you-find.md](pattern-is-all-you-find.md).)*
+> *(For the full illustrated story and 2-minute video, open [patterns-are-all-you-find.md](patterns-are-all-you-find.md).)*
 
 ---
 
@@ -134,11 +134,11 @@ flowchart LR
 
 ## Part 5: Zooming Out
 
-### Q23: Has anyone else written a document quite like *"Pattern Is All You Find"*?
+### Q23: Has anyone else written a document quite like *"Patterns Are All You Find"*?
 **A:** No published work carries this title or stitches this whole plain-English journey together—though thinkers like Stephen Wolfram, Ilya Sutskever, Jeff Hawkins, and Ludwig Wittgenstein each explored individual pieces in denser technical or academic writing.
 
 ### Q24: Is there a short video version to watch?
-**A:** Yes—**[`assets/pattern-is-all-you-find.mp4`](assets/pattern-is-all-you-find.mp4)** walks through the whole story in 1 minute 45 seconds of narrated 720p animation!
+**A:** Yes—**[`assets/patterns-are-all-you-find.mp4`](assets/patterns-are-all-you-find.mp4)** walks through the whole story in 1 minute 45 seconds of narrated 720p animation!
 
 ### Q25: What is the one-sentence takeaway of everything here?
-**A:** LLMs aren't spooky magic or intimidating lab-coat jargon—nature runs on patterns, humans invented languages, numbers, and code to capture them, and an LLM simply builds a navigable city of those patterns in math at computer speed. **Pattern Is All You Find.**
+**A:** LLMs aren't spooky magic or intimidating lab-coat jargon—nature runs on patterns, humans invented languages, numbers, and code to capture them, and an LLM simply builds a navigable city of those patterns in math at computer speed. **Patterns Are All You Find.**

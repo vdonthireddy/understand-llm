@@ -1,13 +1,13 @@
-# Pattern Is All You Find
+# Patterns Are All You Find
 
 *Why AI Chatbots Actually Work, Explained in Plain English*
 
 <details>
 <summary>🎬 <strong>Prefer to watch first? Click to expand the 2-Minute Animated Explainer Video</strong></summary>
 
-[Watch `assets/pattern-is-all-you-find.mp4`](assets/pattern-is-all-you-find.mp4) — covers the high-level story from *Twinkle, twinkle* and the cosmos to **Attention**, **The Growing City in Space**, **Context-Aware Signals**, and **KV Caching**.
+[Watch `assets/patterns-are-all-you-find.mp4`](assets/patterns-are-all-you-find.mp4) — covers the high-level story from *Twinkle, twinkle* and the cosmos to **Attention**, **The Growing City in Space**, **Context-Aware Signals**, and **KV Caching**.
 
-[![Watch the 2-Minute Animated Video: Pattern Is All You Find](assets/video-preview.png)](assets/pattern-is-all-you-find.mp4)
+[![Watch the 2-Minute Animated Video: Patterns Are All You Find](assets/video-preview.png)](assets/patterns-are-all-you-find.mp4)
 
 </details>
 
@@ -442,4 +442,4 @@ The word *"just"* hides the most amazing part. **Patterns are how reality holds 
 
 *"Attention Is All You Need"* showed engineers how to build a remarkable new telescope.
 
-When we pointed it at everything humans have written, meaning came into focus. From the turning of the seasons to the words on this page, **Pattern Is All You Find.**
+When we pointed it at everything humans have written, meaning came into focus. From the turning of the seasons to the words on this page, **Patterns Are All You Find.**
