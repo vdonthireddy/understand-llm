@@ -101,7 +101,9 @@ But scientists who study **chaos theory** found a lovely surprise: **step back f
 
 A common objection goes: *"Humans experience the world directly. Computers only push numbers around."*
 
-Here's a quick reality check. Your brain sits inside a pitch-black, silent box of bone. Sunlight has never touched it. Your morning chai or coffee has never touched it. Everything you have ever experienced arrived as **electrical signals** from your senses:
+Here's a quick reality check. Your brain sits inside a pitch-black, silent box of bone. Sunlight has never touched it. Hot pizza and morning chai have never touched it either—your brain just sits in the dark reading enthusiastic electrical text messages from your tongue and nose!
+
+Everything you have ever experienced arrived as **electrical signals** from your senses:
 
 - **Eyes** measure light with three types of color sensors.
 - **Ears** measure fast and slow vibrations in the air.
@@ -110,6 +112,15 @@ Here's a quick reality check. Your brain sits inside a pitch-black, silent box o
 - **Skin** reports warmth, pressure, and texture.
 
 (We also have inner senses, like balance. Five is the classic count.)
+
+```mermaid
+flowchart LR
+    W["🍕 Hot Pizza & Rain Outside"] --> E["👀 Eyes — 3 color signals"]
+    W --> N["👃 Nose — ~400 smell signals"]
+    W --> T["👅 Tongue — 5 taste signals"]
+    W --> SK["✋ Skin & Ears — touch & wave signals"]
+    E & N & T & SK --> B["🧠 Brain in a Dark Skull<br/>Reads signal patterns!"]
+```
 
 So the smell of rain, in your head, is really a list of signal strengths. Cameras, microphones, and even electronic noses work the same way. They follow nature's playbook.
 
@@ -157,6 +168,16 @@ Stop and feel what your brain just did!
 - In sentence 1, your mind drew an invisible wire straight from **"it"** back to **"trophy."**
 - In sentence 2, the instant your eyes hit **"small,"** your brain ripped that wire off **"trophy"** and snapped it onto **"suitcase."**
 
+```mermaid
+flowchart LR
+    subgraph S1["Sentence 1: '...because it was too BIG'"]
+        IT1["it"] -->|"snaps to"| TR["🏆 trophy"]
+    end
+    subgraph S2["Sentence 2: '...because it was too SMALL'"]
+        IT2["it"] -->|"snaps to"| SU["🧳 suitcase"]
+    end
+```
+
 You didn't open a grammar textbook. You didn't solve an equation. **That effortless mental snap is literally what the famous 2017 paper meant by "Attention."** All the scary diagrams in *"Attention Is All You Need"* are just a mathematical way to let words snap invisible context wires to the right neighbors—something you have done millions of times without ever thinking about it!
 
 And context doesn't just connect words—**it can flip the meaning of an entire phrase upside down.**
@@ -200,6 +221,12 @@ Look at how humans do it:
 
   The first sentence put your brain on the *body parts* track. The punchline yanked you onto the *places on a map* track. Most jokes work this way: set up a pattern, then twist it at the last second. Emotions leave patterns too, in word choice and rhythm. That's how a machine can write something funny or comforting without *feeling* anything itself.
 
+```mermaid
+flowchart LR
+    J["'I broke my arm in two places...'"] -->|"Your brain expects"| P1["🩺 Medical pattern<br/>Two spots on one bone"]
+    J -->|"Punchline twists to"| P2["🗺️ Travel pattern<br/>'Stop going to those places!'"]
+```
+
 ---
 
 ## 6. The Million-Year Reader and Two Kinds of "Understanding"
@@ -222,7 +249,7 @@ An LLM has real **working understanding**, and there's no evidence it has **felt
 
 ---
 
-# Part II: How Words Become Numbers, in 4 Pictures
+# Part II: How Words Become Numbers (4 Pictures + A City in Space)
 
 You've seen *why* it works. Here's *how*, with nothing harder than school arithmetic.
 
@@ -326,6 +353,12 @@ Imagine a brand-new city **floating in open space**, with homes and stores above
 4. **Street names and context-aware signals (Biases & Context):** At busy hubs where dozens of tubes meet, you add smart signals that light up the right exit automatically so travelers never collide.
 5. **The finished city map (Stored Parameters):** When construction finishes, you don't save a video of every past shopper who visited. You save **the finished city map**—all the coordinates, tube connections, and signal settings. That map *is* the model's parameter file on disk. *(And later **fine-tuning** is simply upgrading one neighborhood without rebuilding the whole city.)*
 
+```mermaid
+flowchart LR
+    TR["🏗️ TRAINING<br/>Place homes & stores, build &<br/>reshape tubes, add smart signals"] --> MP["🗺️ STORED PARAMETERS<br/>The finished city map saved on disk<br/>(coordinates, tubes & signals)"]
+    MP --> INF["🚀 INFERENCE<br/>Zip through glowing green tubes<br/>straight to the store you need!"]
+```
+
 ### Driving Through the Built City = Inference
 Now you enter the built city looking to buy something—your prompt: **`"Twinkle, twinkle, little ___"`**.
 
@@ -378,7 +411,7 @@ Once you strip away the hype and intimidating names from research papers, look h
 | **Tokenization** | Breaking an unfamiliar word like `un-believe-able` into pieces you already know. |
 | **Vector Embeddings** | Instantly knowing *mango* sits next to *lemon*, nowhere near *brick*—and telling *rain* from *coffee* via ~400 nose sensors. |
 | **Self-Attention** *(the 2017 paper!)* | Snapping **"it"** to *trophy* vs. *suitcase*, or flipping *"Great job!"* into sarcasm the second the milk hits the floor. |
-| **Pre-training & Weights** | Hearing thousands of sentences as a kid until *"After winter comes spring"* just feels right—like building and widening roads in a growing city. |
+| **Pre-training & Weights** | Hearing thousands of sentences as a kid until *"After winter comes spring"* just feels right—like building and widening tubes in a growing city. |
 | **KV Caching** | Once a green signal guides you to one store, walking straight to the next shop instead of driving all the way back home first! |
 | **Context Window** | How much of a conversation you can keep on your mental notepad before asking, *"Wait, how did we get onto this topic?"* |
 | **Temperature (Creativity Dial)** | Not retelling the story of your weekend with the exact same robot words twice in a row. |
