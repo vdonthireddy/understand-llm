@@ -314,13 +314,13 @@ This "listen to your neighbors" step is exactly what the 2017 paper called **att
 
 ---
 
-## 10. Picture 4: Learn by Guessing, Then Answer You
+## 10. Picture 4: Learn by Guessing, Then Answering You
 
 Nobody types grammar rules or encyclopedias into an LLM. It starts out with **random knob settings** and learns by playing the fill-in-the-blank game from the start of this document, over and over:
 
 ![The Training Feedback Loop](assets/training-loop.svg)
 
-When training ends, the books are put away. What's saved is **one big file of tuned numbers**, called the **weights**. These are the final settings of every coordinate and every knob.
+When training ends, the books are put away (unless the chatbot is also connected to live web search or your own files). What's saved is **one big file of tuned numbers**, called the **weights**. These are the final settings of every coordinate and every knob.
 
 *(One more familiar human trick turns a plain text-guesser into a helpful chatbot: **coaching**—showing it thousands of Q&A conversations—plus letting it **"think out loud"** step by step on paper when a problem is hard, just like you scribble steps on scratch paper instead of solving a tough math problem in one leap!)*
 
@@ -385,7 +385,7 @@ Once that green signal zips you into **`"star"`**, suppose you want the next wor
 Once you know *why* LLMs work, their mistakes stop being mysterious:
 
 1. **A mirror of humanity.** An LLM learns from what people wrote, so it picks up our wisdom *and* our biases, myths, and bad habits. Bad habits are patterns too, which is why models need careful tuning.
-2. **Mostly patterns, not a filing cabinet.** Ever sung a song lyric at full volume in the car—100% sure you knew it—only to discover later your brain blended two familiar lines together? Or remembered a friend's birthday was *"sometime in mid-October"* without the exact day? **You just experienced an AI hallucination!** Like a farmer who remembers the rhythm of thirty winters without remembering every raindrop from 1998, an LLM mostly keeps patterns, not exact copies (apart from famous lines repeated thousands of times). Ask for a tiny, rare detail and it confidently fills the blank with a plausible pattern.
+2. **Mostly patterns, not a filing cabinet.** Ever sung a song lyric at full volume in the car—100% sure you knew it—only to discover later your brain blended two familiar lines together? Or remembered a friend's birthday was *"sometime in mid-October"* without the exact day? **You just experienced an AI hallucination!** Like a farmer who remembers the rhythm of thirty winters without remembering every raindrop from 1998, an LLM mostly keeps patterns, not exact copies (apart from famous lines repeated thousands of times). Ask for a tiny, rare detail and it can confidently fill the blank with a plausible pattern—even inventing realistic-sounding fake facts, quotes, or sources.
 3. **Luck has no pattern.** A fair coin toss has no hidden rule. Searching for patterns in pure luck creates superstition, in people and in machines.
 4. **First-time surprises.** Patterns come from the past. When something truly new happens, the old patterns can't predict it.
 
